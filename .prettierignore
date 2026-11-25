@@ -1,0 +1,11 @@
+node_modules
+coverage
+dist
+.expo
+package-lock.json
+dummy-backend/DB
+requirements
+solution-design
+user-stories
+README.md
+build

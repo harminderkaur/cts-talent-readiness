@@ -25,13 +25,13 @@ Unimplemented domain mutations return 405 after authentication. Interactive edit
 
 ## Headers and common types
 
-| Header | Requirement |
-| --- | --- |
+| Header        | Requirement                                                                  |
+| ------------- | ---------------------------------------------------------------------------- |
 | Authorization | `Bearer <access_token>` on every /v1 read; not needed for POST /v1/auth/demo |
-| Content-Type | `application/json` for dummy token POST; maximum body 16 KiB |
-| Accept | `application/json` recommended; server always responds JSON |
-| X-Request-Id | Response-generated correlation identifier; included in error envelope |
-| Cache-Control | Responses use no-store |
+| Content-Type  | `application/json` for dummy token POST; maximum body 16 KiB                 |
+| Accept        | `application/json` recommended; server always responds JSON                  |
+| X-Request-Id  | Response-generated correlation identifier; included in error envelope        |
+| Cache-Control | Responses use no-store                                                       |
 
 All GET endpoints have **no request body**. Unknown query parameters are ignored; clients should send only documented ones. All list endpoints accept limit (integer 1–100, default 20) and offset (nonnegative integer, default 0). q is a case-insensitive substring search only on the documented fields. Dates are YYYY-MM-DD; timestamps are ISO UTC strings. IDs are strings, including numeric organisation IDs.
 
@@ -66,46 +66,46 @@ Token claims include sub, associate_id, roles[], issuer/audience and one-hour ex
 
 The paths in this table are relative to the /v1 base unless shown with an absolute public path.
 
-| Method / URL | Access | Query or body | 200 response type |
-| --- | --- | --- | --- |
-| GET /health (public root) | Public | None | HealthResponse: status, mode, counts |
-| GET /config.json (public root) | Public | None | RuntimeConfig; from example config with current issuedAt and one-day expiry |
-| POST /auth/demo | Public; dummy identities only | JSON email:string, associate_id:string | AuthResponse |
-| GET /me | Authenticated | None | Identity |
-| GET /me/profile | Authenticated | None | Associate |
-| GET /me/skills | Authenticated | limit, offset, q on title/description | Page<AssociateSkill> |
-| GET /me/assignments | Authenticated | limit, offset, q on subject/learning_code | Page<LearningAssignment> |
-| GET /learnings | Authenticated | limit, offset, q on subject/learning_code | Page<Learning> |
-| GET /learnings/{learning_code} | Authenticated | Path ID | Learning |
-| GET /skills | Authenticated | limit, offset, q on title/skill_code | Page<SkillCatalogueItem> |
-| GET /associates | Scoped | limit, offset, q on associate_name/associate_id | Page<Associate> |
-| GET /associates/{associate_id} | Scoped | Path ID | Associate |
-| GET /associates/{associate_id}/profile | Scoped | Path ID | Associate; alias of preceding endpoint |
-| GET /associates/{associate_id}/skills | Scoped | Path ID; limit, offset, q on title/description | Page<AssociateSkill> |
-| GET /associates/{associate_id}/assignments | Scoped | Path ID; limit, offset, q on subject/learning_code | Page<LearningAssignment> |
-| GET /assignments/{learning_assignment_id} | Assignment owner/scoped manager/admin | Path ID | LearningAssignment |
-| GET /team | Manager role required, even if admin | limit, offset, q on associate_name/associate_id | Page<Associate> for direct reports only |
-| GET /approvals | Scoped | limit, offset, optional status=pending/approved/rejected | Page<ApprovalRequest> |
-| GET /approvals/{approval_request_id} | Owner/designated reviewer/admin | Path ID | ApprovalRequest |
-| GET /admin/users | Admin only | limit, offset, q on associate_name/associate_id | Page<AdminUser> |
+| Method / URL                               | Access                                | Query or body                                            | 200 response type                                                           |
+| ------------------------------------------ | ------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------- |
+| GET /health (public root)                  | Public                                | None                                                     | HealthResponse: status, mode, counts                                        |
+| GET /config.json (public root)             | Public                                | None                                                     | RuntimeConfig; from example config with current issuedAt and one-day expiry |
+| POST /auth/demo                            | Public; dummy identities only         | JSON email:string, associate_id:string                   | AuthResponse                                                                |
+| GET /me                                    | Authenticated                         | None                                                     | Identity                                                                    |
+| GET /me/profile                            | Authenticated                         | None                                                     | Associate                                                                   |
+| GET /me/skills                             | Authenticated                         | limit, offset, q on title/description                    | Page<AssociateSkill>                                                        |
+| GET /me/assignments                        | Authenticated                         | limit, offset, q on subject/learning_code                | Page<LearningAssignment>                                                    |
+| GET /learnings                             | Authenticated                         | limit, offset, q on subject/learning_code                | Page<Learning>                                                              |
+| GET /learnings/{learning_code}             | Authenticated                         | Path ID                                                  | Learning                                                                    |
+| GET /skills                                | Authenticated                         | limit, offset, q on title/skill_code                     | Page<SkillCatalogueItem>                                                    |
+| GET /associates                            | Scoped                                | limit, offset, q on associate_name/associate_id          | Page<Associate>                                                             |
+| GET /associates/{associate_id}             | Scoped                                | Path ID                                                  | Associate                                                                   |
+| GET /associates/{associate_id}/profile     | Scoped                                | Path ID                                                  | Associate; alias of preceding endpoint                                      |
+| GET /associates/{associate_id}/skills      | Scoped                                | Path ID; limit, offset, q on title/description           | Page<AssociateSkill>                                                        |
+| GET /associates/{associate_id}/assignments | Scoped                                | Path ID; limit, offset, q on subject/learning_code       | Page<LearningAssignment>                                                    |
+| GET /assignments/{learning_assignment_id}  | Assignment owner/scoped manager/admin | Path ID                                                  | LearningAssignment                                                          |
+| GET /team                                  | Manager role required, even if admin  | limit, offset, q on associate_name/associate_id          | Page<Associate> for direct reports only                                     |
+| GET /approvals                             | Scoped                                | limit, offset, optional status=pending/approved/rejected | Page<ApprovalRequest>                                                       |
+| GET /approvals/{approval_request_id}       | Owner/designated reviewer/admin       | Path ID                                                  | ApprovalRequest                                                             |
+| GET /admin/users                           | Admin only                            | limit, offset, q on associate_name/associate_id          | Page<AdminUser>                                                             |
 
 Scoped associate access means own record, direct reports when manager role is granted, or organisation-wide when admin. Manager-only users can still read their own person record; this does not grant them an Associate workspace. Approval scope is owner, designated manager reviewer, or admin. Search cannot widen scope. /team remains direct-report-specific rather than becoming an organisation-wide admin query.
 
 ## Response DTOs and DB mapping
 
-| Type | Fields / source |
-| --- | --- |
-| Associate | Full record in associates.db.json: associate_id, auth_user_id, associate_name, associate_email, associate_group, associate_role, date_join, associate_manager:string/null, associate_direct_reports:string[], location, skills:AssociateSkill[], associate_status:StaffingStatus, learning_assignments:string[], is_active:boolean, date_leave:string/null, created_at, updated_at |
-| StaffingStatus | Union: {status:'on_bench',unassigned_start_date:string} or {status:'assigned',assignment_code:string,start_date:string,end_date:string,assignment_role:string,billing_code:string} |
-| AssociateSkill | skill_id, skill_code, title, description, expertise:'beginner'/'intermediate'/'advanced'/'expert', years_of_experience:number, last_used:string, approval_status:'approved'/'pending'/'rejected', evidence:FileReference/null |
-| SkillCatalogueItem | skill_code:string, title:string; skills.db.json |
-| Learning | learning_code, subject, seniority_level:string, target_associate_roles:string[], skills:string[], description:string, estimated_hours:number, certificate_required:boolean, is_active:boolean; learnings.db.json |
-| LearningAssignment | learning_assignment_id, associate_id, learning_code, subject, date_assigned, date_due, status:'not_started'/'in_progress'/'completed', status_percentage:number, description:string, certificate_required:boolean, certificate:string/null, assigned_by:string, date_completed:string/null; learning_assignments.db.json |
-| ApprovalRequest | approval_request_id, request_type:'skill', associate_id, skill_id, reviewer_id, status:'pending'/'approved'/'rejected', date_submitted:string, reviewed_at:string/null, rejection_reason:string/null; approval_requests.db.json. Current seed contains skill requests only. |
-| AdminUser | Identity plus associate_name:string and associate_email:string |
-| FileReference | Proposed {file_id:string,name:string,mime_type:string,size_bytes:number}; evidence is null in current fixtures. No file bytes are served. |
-| RuntimeConfig | Fields in solution-design/runtime-config.example.json, with dynamically current issuedAt/expiresAt for this local response |
-| HealthResponse | {status:'ok',mode:'read-only',counts:Record<string,number>} |
+| Type               | Fields / source                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Associate          | Full record in associates.db.json: associate_id, auth_user_id, associate_name, associate_email, associate_group, associate_role, date_join, associate_manager:string/null, associate_direct_reports:string[], location, skills:AssociateSkill[], associate_status:StaffingStatus, learning_assignments:string[], is_active:boolean, date_leave:string/null, created_at, updated_at |
+| StaffingStatus     | Union: {status:'on_bench',unassigned_start_date:string} or {status:'assigned',assignment_code:string,start_date:string,end_date:string,assignment_role:string,billing_code:string}                                                                                                                                                                                                 |
+| AssociateSkill     | skill_id, skill_code, title, description, expertise:'beginner'/'intermediate'/'advanced'/'expert', years_of_experience:number, last_used:string, approval_status:'approved'/'pending'/'rejected', evidence:FileReference/null                                                                                                                                                      |
+| SkillCatalogueItem | skill_code:string, title:string; skills.db.json                                                                                                                                                                                                                                                                                                                                    |
+| Learning           | learning_code, subject, seniority_level:string, target_associate_roles:string[], skills:string[], description:string, estimated_hours:number, certificate_required:boolean, is_active:boolean; learnings.db.json                                                                                                                                                                   |
+| LearningAssignment | learning_assignment_id, associate_id, learning_code, subject, date_assigned, date_due, status:'not_started'/'in_progress'/'completed', status_percentage:number, description:string, certificate_required:boolean, certificate:string/null, assigned_by:string, date_completed:string/null; learning_assignments.db.json                                                           |
+| ApprovalRequest    | approval_request_id, request_type:'skill', associate_id, skill_id, reviewer_id, status:'pending'/'approved'/'rejected', date_submitted:string, reviewed_at:string/null, rejection_reason:string/null; approval_requests.db.json. Current seed contains skill requests only.                                                                                                        |
+| AdminUser          | Identity plus associate_name:string and associate_email:string                                                                                                                                                                                                                                                                                                                     |
+| FileReference      | Proposed {file_id:string,name:string,mime_type:string,size_bytes:number}; evidence is null in current fixtures. No file bytes are served.                                                                                                                                                                                                                                          |
+| RuntimeConfig      | Fields in solution-design/runtime-config.example.json, with dynamically current issuedAt/expiresAt for this local response                                                                                                                                                                                                                                                         |
+| HealthResponse     | {status:'ok',mode:'read-only',counts:Record<string,number>}                                                                                                                                                                                                                                                                                                                        |
 
 The current seed profile does not include phone/address/avatar/CV or onboarding completion; the app holds those editable fields in its current-session draft. A future persisted profile contract must add them explicitly. Do not assume these fields exist in a read response. Target progress approval histories and certificate files likewise require the future contracts, not fabricated GET data.
 
@@ -141,7 +141,7 @@ Accept: application/json
 
 ```json
 {
-  "items": [{"skill_code":"SKL-001","title":"AWS"}],
+  "items": [{ "skill_code": "SKL-001", "title": "AWS" }],
   "total": 1,
   "limit": 20,
   "offset": 0,
@@ -153,17 +153,17 @@ Use Noah Williams/noah.williams@example.com/6100009 for associate-only scope; So
 
 ## Errors
 
-| Status | Typical codes / trigger |
-| --- | --- |
-| 400 | INVALID_JSON, INVALID_PAGINATION, INVALID_STATUS |
-| 401 | UNAUTHENTICATED, INVALID_TOKEN, EXPIRED_TOKEN, IDENTITY_MISMATCH, INACTIVE_ACCOUNT |
-| 403 | FORBIDDEN: role/relationship mismatch |
-| 404 | NOT_FOUND: unknown route/resource |
-| 405 | READ_ONLY for authenticated domain mutations; METHOD_NOT_ALLOWED for HEAD; Allow: GET |
-| 413 | PAYLOAD_TOO_LARGE: dummy-login body exceeds 16 KiB |
-| 415 | UNSUPPORTED_MEDIA_TYPE: dummy-login body is not JSON |
-| 422 | VALIDATION_ERROR: missing/invalid dummy identity fields |
-| 500 | INTERNAL_ERROR: generic response, no stack or secret |
+| Status | Typical codes / trigger                                                               |
+| ------ | ------------------------------------------------------------------------------------- |
+| 400    | INVALID_JSON, INVALID_PAGINATION, INVALID_STATUS                                      |
+| 401    | UNAUTHENTICATED, INVALID_TOKEN, EXPIRED_TOKEN, IDENTITY_MISMATCH, INACTIVE_ACCOUNT    |
+| 403    | FORBIDDEN: role/relationship mismatch                                                 |
+| 404    | NOT_FOUND: unknown route/resource                                                     |
+| 405    | READ_ONLY for authenticated domain mutations; METHOD_NOT_ALLOWED for HEAD; Allow: GET |
+| 413    | PAYLOAD_TOO_LARGE: dummy-login body exceeds 16 KiB                                    |
+| 415    | UNSUPPORTED_MEDIA_TYPE: dummy-login body is not JSON                                  |
+| 422    | VALIDATION_ERROR: missing/invalid dummy identity fields                               |
+| 500    | INTERNAL_ERROR: generic response, no stack or secret                                  |
 
 Validation errors share ApiError; field-level errors are a future extension. Lists are deterministic fixture order with offset pagination, not cursor pagination. Earlier API drafts using nextCursor are superseded for this implementation.
 

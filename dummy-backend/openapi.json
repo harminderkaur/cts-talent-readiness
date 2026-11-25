@@ -1632,11 +1632,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": [
-                "pending",
-                "approved",
-                "rejected"
-              ]
+              "enum": ["pending", "approved", "rejected"]
             }
           }
         ],
@@ -1926,10 +1922,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email",
-                  "associate_id"
-                ],
+                "required": ["email", "associate_id"],
                 "properties": {
                   "email": {
                     "type": "string",
@@ -2116,11 +2109,7 @@
       },
       "Identity": {
         "type": "object",
-        "required": [
-          "auth_user_id",
-          "associate_id",
-          "application_roles"
-        ],
+        "required": ["auth_user_id", "associate_id", "application_roles"],
         "properties": {
           "auth_user_id": {
             "type": "string"
@@ -2132,11 +2121,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "enum": [
-                "associate",
-                "manager",
-                "admin"
-              ]
+              "enum": ["associate", "manager", "admin"]
             }
           }
         }
@@ -2228,11 +2213,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "not_started",
-              "in_progress",
-              "completed"
-            ]
+            "enum": ["not_started", "in_progress", "completed"]
           },
           "status_percentage": {
             "type": "number",
@@ -2286,12 +2267,7 @@
           },
           "expertise": {
             "type": "string",
-            "enum": [
-              "beginner",
-              "intermediate",
-              "advanced",
-              "expert"
-            ]
+            "enum": ["beginner", "intermediate", "advanced", "expert"]
           },
           "years_of_experience": {
             "type": "number",
@@ -2304,11 +2280,7 @@
           },
           "approval_status": {
             "type": "string",
-            "enum": [
-              "approved",
-              "pending",
-              "rejected"
-            ]
+            "enum": ["approved", "pending", "rejected"]
           },
           "evidence": {
             "type": "object",
@@ -2334,10 +2306,7 @@
       },
       "SkillCatalogueItem": {
         "type": "object",
-        "required": [
-          "skill_code",
-          "title"
-        ],
+        "required": ["skill_code", "title"],
         "properties": {
           "skill_code": {
             "type": "string"
@@ -2366,9 +2335,7 @@
           },
           "request_type": {
             "type": "string",
-            "enum": [
-              "skill"
-            ]
+            "enum": ["skill"]
           },
           "associate_id": {
             "type": "string"
@@ -2381,11 +2348,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "pending",
-              "approved",
-              "rejected"
-            ]
+            "enum": ["pending", "approved", "rejected"]
           },
           "date_submitted": {
             "type": "string"
@@ -2404,16 +2367,11 @@
         "oneOf": [
           {
             "type": "object",
-            "required": [
-              "status",
-              "unassigned_start_date"
-            ],
+            "required": ["status", "unassigned_start_date"],
             "properties": {
               "status": {
                 "type": "string",
-                "enum": [
-                  "on_bench"
-                ]
+                "enum": ["on_bench"]
               },
               "unassigned_start_date": {
                 "type": "string"
@@ -2433,9 +2391,7 @@
             "properties": {
               "status": {
                 "type": "string",
-                "enum": [
-                  "assigned"
-                ]
+                "enum": ["assigned"]
               },
               "assignment_code": {
                 "type": "string"
@@ -2458,12 +2414,7 @@
       },
       "FileReference": {
         "type": "object",
-        "required": [
-          "file_id",
-          "name",
-          "mime_type",
-          "size_bytes"
-        ],
+        "required": ["file_id", "name", "mime_type", "size_bytes"],
         "properties": {
           "file_id": {
             "type": "string"
@@ -2487,10 +2438,7 @@
           },
           {
             "type": "object",
-            "required": [
-              "associate_name",
-              "associate_email"
-            ],
+            "required": ["associate_name", "associate_email"],
             "properties": {
               "associate_name": {
                 "type": "string"
@@ -2505,17 +2453,11 @@
       },
       "ApiError": {
         "type": "object",
-        "required": [
-          "error"
-        ],
+        "required": ["error"],
         "properties": {
           "error": {
             "type": "object",
-            "required": [
-              "code",
-              "message",
-              "request_id"
-            ],
+            "required": ["code", "message", "request_id"],
             "properties": {
               "code": {
                 "type": "string"
@@ -2532,27 +2474,18 @@
       },
       "AuthResponse": {
         "type": "object",
-        "required": [
-          "access_token",
-          "token_type",
-          "expires_in",
-          "identity"
-        ],
+        "required": ["access_token", "token_type", "expires_in", "identity"],
         "properties": {
           "access_token": {
             "type": "string"
           },
           "token_type": {
             "type": "string",
-            "enum": [
-              "Bearer"
-            ]
+            "enum": ["Bearer"]
           },
           "expires_in": {
             "type": "integer",
-            "enum": [
-              3600
-            ]
+            "enum": [3600]
           },
           "identity": {
             "$ref": "#/components/schemas/Identity"
@@ -2561,23 +2494,15 @@
       },
       "HealthResponse": {
         "type": "object",
-        "required": [
-          "status",
-          "mode",
-          "counts"
-        ],
+        "required": ["status", "mode", "counts"],
         "properties": {
           "status": {
             "type": "string",
-            "enum": [
-              "ok"
-            ]
+            "enum": ["ok"]
           },
           "mode": {
             "type": "string",
-            "enum": [
-              "read-only"
-            ]
+            "enum": ["read-only"]
           },
           "counts": {
             "type": "object",
@@ -2623,12 +2548,7 @@
           },
           "features": {
             "type": "object",
-            "required": [
-              "skills",
-              "learningAssignments",
-              "managerApprovals",
-              "adminRoleEditor"
-            ],
+            "required": ["skills", "learningAssignments", "managerApprovals", "adminRoleEditor"],
             "properties": {
               "skills": {
                 "type": "boolean"
@@ -2646,11 +2566,7 @@
           },
           "labels": {
             "type": "object",
-            "required": [
-              "applicationName",
-              "loginTitle",
-              "addSkill"
-            ],
+            "required": ["applicationName", "loginTitle", "addSkill"],
             "properties": {
               "applicationName": {
                 "type": "string"
@@ -2665,9 +2581,7 @@
           },
           "links": {
             "type": "object",
-            "required": [
-              "companyPortal"
-            ],
+            "required": ["companyPortal"],
             "properties": {
               "companyPortal": {
                 "type": "string"
@@ -2676,11 +2590,7 @@
           },
           "api": {
             "type": "object",
-            "required": [
-              "pathPrefix",
-              "timeoutMs",
-              "pageSize"
-            ],
+            "required": ["pathPrefix", "timeoutMs", "pageSize"],
             "properties": {
               "pathPrefix": {
                 "type": "string"
@@ -2695,11 +2605,7 @@
           },
           "uploads": {
             "type": "object",
-            "required": [
-              "cvMaxBytes",
-              "skillEvidenceMaxBytes",
-              "avatarMaxBytes"
-            ],
+            "required": ["cvMaxBytes", "skillEvidenceMaxBytes", "avatarMaxBytes"],
             "properties": {
               "cvMaxBytes": {
                 "type": "number"
@@ -2716,13 +2622,7 @@
       },
       "PageAssociateSkill": {
         "type": "object",
-        "required": [
-          "items",
-          "total",
-          "limit",
-          "offset",
-          "next_offset"
-        ],
+        "required": ["items", "total", "limit", "offset", "next_offset"],
         "properties": {
           "items": {
             "type": "array",
@@ -2747,13 +2647,7 @@
       },
       "PageLearningAssignment": {
         "type": "object",
-        "required": [
-          "items",
-          "total",
-          "limit",
-          "offset",
-          "next_offset"
-        ],
+        "required": ["items", "total", "limit", "offset", "next_offset"],
         "properties": {
           "items": {
             "type": "array",
@@ -2778,13 +2672,7 @@
       },
       "PageLearning": {
         "type": "object",
-        "required": [
-          "items",
-          "total",
-          "limit",
-          "offset",
-          "next_offset"
-        ],
+        "required": ["items", "total", "limit", "offset", "next_offset"],
         "properties": {
           "items": {
             "type": "array",
@@ -2809,13 +2697,7 @@
       },
       "PageSkillCatalogueItem": {
         "type": "object",
-        "required": [
-          "items",
-          "total",
-          "limit",
-          "offset",
-          "next_offset"
-        ],
+        "required": ["items", "total", "limit", "offset", "next_offset"],
         "properties": {
           "items": {
             "type": "array",
@@ -2840,13 +2722,7 @@
       },
       "PageAssociate": {
         "type": "object",
-        "required": [
-          "items",
-          "total",
-          "limit",
-          "offset",
-          "next_offset"
-        ],
+        "required": ["items", "total", "limit", "offset", "next_offset"],
         "properties": {
           "items": {
             "type": "array",
@@ -2871,13 +2747,7 @@
       },
       "PageApprovalRequest": {
         "type": "object",
-        "required": [
-          "items",
-          "total",
-          "limit",
-          "offset",
-          "next_offset"
-        ],
+        "required": ["items", "total", "limit", "offset", "next_offset"],
         "properties": {
           "items": {
             "type": "array",
@@ -2902,13 +2772,7 @@
       },
       "PageAdminUser": {
         "type": "object",
-        "required": [
-          "items",
-          "total",
-          "limit",
-          "offset",
-          "next_offset"
-        ],
+        "required": ["items", "total", "limit", "offset", "next_offset"],
         "properties": {
           "items": {
             "type": "array",
