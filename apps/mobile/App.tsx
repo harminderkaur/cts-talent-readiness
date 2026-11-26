@@ -1,20 +1,22 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { Divider, ScreenContainer, SectionHeader, Stack, Text, ThemeProvider } from '@cts/ui';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <ThemeProvider>
+      <ScreenContainer scroll keyboardAvoiding safeArea>
+        <Stack gap="lg">
+          <SectionHeader title="UI foundation" subtitle="Theme, typography and layout primitives" />
+          <Divider />
+          <Text variant="heading">Scaled heading</Text>
+          <Text>Body text remains readable under the caller's font scaling preferences.</Text>
+          <Text tone="error" variant="error">
+            Example validation feedback is visible as text, not by colour alone.
+          </Text>
+        </Stack>
+        <StatusBar style="dark" />
+      </ScreenContainer>
+    </ThemeProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
