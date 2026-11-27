@@ -37,6 +37,30 @@ APP-01–03 create an early native test host before SDK pinning/device acceptanc
 
 The Node server reads seeds only and does not receive prototype/session mutations. Real SSO, native secure storage/biometrics, hosted HTTPS pinning and production mutation services remain human implementation/integration work. Earlier separate-repository proposals and old stories are marked historical.
 
+## US-01 activation demo
+
+The Expo gallery includes a fictional activation slice. Start the dummy API from `dummy-backend`, then start the mobile app:
+
+```bash
+cd dummy-backend
+npm start
+
+# In a second terminal
+cd apps/mobile
+npx expo start
+```
+
+Use the Alex, Sophie, Grace or Noah seeded identities from `dummy-backend/DB/associates.db.json`. The Android emulator uses `http://10.0.2.2:3001/v1`; iOS simulator and web use `http://127.0.0.1:3001/v1`. Empty, malformed and mismatched inputs remain visible and do not clear entered values. Company authentication is a supplied demo handoff; no real SSO or credentials are configured.
+
+Run activation checks with:
+
+```bash
+npm test --workspace=sdk
+npm test --workspace=mobile
+npm run typecheck --workspace=sdk
+npx tsc --noEmit -p apps/mobile/tsconfig.json
+```
+
 ## Complete file index
 
 ### solution-design

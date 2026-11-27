@@ -16,7 +16,6 @@ export interface TextProps extends NativeTextProps {
   children?: ReactNode;
   allowFontScaling?: boolean;
   testID?: string;
-  accessibilityRole?: 'header' | 'text';
   style?: StyleProp<TextStyle>;
 }
 

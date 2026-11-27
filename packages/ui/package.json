@@ -8,8 +8,14 @@
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "pack:check": "node scripts/verify-package.mjs",
+    "release:check": "npm run typecheck && npm run test:coverage && npm run pack:check"
   },
+  "files": [
+    "src",
+    "README.md"
+  ],
   "keywords": [],
   "author": "",
   "license": "ISC",
